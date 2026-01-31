@@ -1,0 +1,166 @@
+.header-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: all var(--duration-base) var(--ease-out);
+}
+
+.header-3d__nav {
+    height: var(--header-height);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+}
+
+.header-3d__container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Brand Area */
+.header-3d__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.header-3d__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: var(--radius-lg);
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+.header-3d__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    margin: 0;
+    color: #ffffff;
+}
+
+.header-3d__title-cast {
+    color: var(--accent-primary);
+}
+
+/* Desktop Search */
+.header-3d__search-desktop {
+    flex: 1;
+    max-width: 500px;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .header-3d__search-desktop {
+        display: block;
+    }
+}
+
+/* Actions */
+.header-3d__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+}
+
+.header-3d__action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--text-tertiary);
+    cursor: pointer;
+    transition: all var(--duration-base);
+}
+
+.header-3d__location-toggle {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    border: none;
+}
+
+.header-3d__action-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Mobile Search Area */
+.header-3d__search-mobile {
+    padding: var(--space-3) 0 var(--space-4);
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--glass-border);
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .header-3d__search-mobile {
+        display: none;
+    }
+}
+
+.search-bar-3d--mobile {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+    .header-3d__container {
+        padding: 0 var(--space-4);
+    }
+
+    .header-3d__title {
+        font-size: var(--text-xl);
+    }
+
+    .header-3d__logo {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ========================================
+   Light Mode Overrides
+   ======================================== */
+[data-theme="light"] .header-3d__nav,
+[data-theme="light"] .header-3d__search-mobile {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .header-3d__title {
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .header-3d__action-btn {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.06);
+    color: var(--text-secondary);
+}
+
+[data-theme="light"] .header-3d__location-toggle {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+}

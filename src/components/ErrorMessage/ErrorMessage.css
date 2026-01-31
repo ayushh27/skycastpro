@@ -1,0 +1,146 @@
+.error-message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-lg);
+    animation: slideDown var(--transition-base) ease-out;
+}
+
+.error-message--warning {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.error-message--info {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.error-message__icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--error);
+}
+
+.error-message--warning .error-message__icon {
+    color: var(--warning);
+}
+
+.error-message--info .error-message__icon {
+    color: var(--info);
+}
+
+.error-message__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.error-message__title {
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--error);
+    margin-bottom: var(--space-1);
+}
+
+.error-message--warning .error-message__title {
+    color: var(--warning);
+}
+
+.error-message--info .error-message__title {
+    color: var(--info);
+}
+
+.error-message__text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.error-message__actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.error-message__retry-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    transition: all var(--transition-fast);
+}
+
+.error-message__retry-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+}
+
+.error-message__retry-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.error-message__dismiss-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.error-message__dismiss-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.error-message__dismiss-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* Compact variant */
+.error-message--compact {
+    padding: var(--space-3);
+    gap: var(--space-2);
+}
+
+.error-message--compact .error-message__icon {
+    width: 20px;
+    height: 20px;
+}
+
+.error-message--compact .error-message__text {
+    font-size: var(--text-xs);
+}
+
+/* Inline variant */
+.error-message--inline {
+    display: inline-flex;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+}
+
+.error-message--inline .error-message__icon {
+    width: 16px;
+    height: 16px;
+}
+
+.error-message--inline .error-message__text {
+    font-size: var(--text-xs);
+}

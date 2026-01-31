@@ -1,0 +1,121 @@
+.forecast-3d {
+    position: relative;
+    width: 100%;
+}
+
+/* Scroll Container */
+.forecast-3d__scroll {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.forecast-3d__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.forecast-3d__scroll>* {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+}
+
+/* Navigation buttons */
+.forecast-3d__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: var(--shadow-neu-sm);
+    transition: all var(--duration-base) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+    .forecast-3d__nav {
+        display: flex;
+    }
+}
+
+.forecast-3d__nav:hover {
+    background: var(--glass-bg-hover);
+    color: var(--text-primary);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-float);
+}
+
+.forecast-3d__nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+.forecast-3d__nav--left {
+    left: -20px;
+}
+
+.forecast-3d__nav--right {
+    right: -20px;
+}
+
+/* Empty state */
+.forecast-3d--empty {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.forecast-3d__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+    padding: var(--space-8);
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+}
+
+.forecast-3d__empty-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.forecast-3d__empty-text {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    max-width: 280px;
+}
+
+/* Large screens - show as grid */
+@media (min-width: 900px) {
+    .forecast-3d__scroll {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        overflow: visible;
+    }
+
+    .forecast-3d__nav {
+        display: none;
+    }
+}

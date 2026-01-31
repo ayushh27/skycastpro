@@ -1,0 +1,456 @@
+/* ========================================
+   WeatherIcon Component - Animated 3D Icons
+   GPU-accelerated, condition-specific animations
+   ======================================== */
+
+.weather-icon-3d {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+}
+
+/* Size variants */
+.weather-icon-3d--sm {
+    width: 60px;
+    height: 60px;
+}
+
+.weather-icon-3d--md {
+    width: 100px;
+    height: 100px;
+}
+
+.weather-icon-3d--lg {
+    width: 140px;
+    height: 140px;
+}
+
+.weather-icon-3d--xl {
+    width: 200px;
+    height: 200px;
+}
+
+/* Base Glow effect */
+.weather-icon-3d__glow {
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    background: radial-gradient(circle,
+            var(--accent-primary) 0%,
+            rgba(78, 205, 196, 0.3) 40%,
+            transparent 70%);
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.4;
+    z-index: 0;
+    will-change: transform, opacity;
+}
+
+/* Icon image */
+.weather-icon-3d__img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));
+    z-index: 1;
+    will-change: transform;
+}
+
+/* ========================================
+   Animated State - Core Animations
+   ======================================== */
+
+/* Default Float Animation */
+.weather-icon-3d--animated .weather-icon-3d__glow {
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+.weather-icon-3d--animated .weather-icon-3d__img {
+    animation: icon-float 4s ease-in-out infinite;
+}
+
+@keyframes icon-float {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.02);
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.15);
+    }
+}
+
+/* ========================================
+   Weather Condition-Specific Animations
+   ======================================== */
+
+/* ===== CLEAR SKY / SUNNY ===== */
+.weather-icon-3d[data-condition="clear"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="01d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="01n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            #fbbf24 0%,
+            rgba(251, 191, 36, 0.4) 40%,
+            transparent 70%);
+    opacity: 0.5;
+}
+
+.weather-icon-3d--animated[data-condition="clear"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="01d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="01n"] .weather-icon-3d__img {
+    animation: sun-glow-rotate 15s linear infinite;
+}
+
+.weather-icon-3d--animated[data-condition="clear"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="01d"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="01n"] .weather-icon-3d__glow {
+    animation: sun-radiate 3s ease-in-out infinite;
+}
+
+@keyframes sun-glow-rotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+        filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3)) brightness(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.05);
+        filter: drop-shadow(0 8px 30px rgba(251, 191, 36, 0.4)) brightness(1.1);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+        filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3)) brightness(1);
+    }
+}
+
+@keyframes sun-radiate {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: scale(1.3);
+    }
+}
+
+/* ===== CLOUDS ===== */
+.weather-icon-3d[data-condition="clouds"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="02d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="02n"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="03d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="03n"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="04d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="04n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            rgba(148, 163, 184, 0.5) 0%,
+            rgba(148, 163, 184, 0.2) 40%,
+            transparent 70%);
+}
+
+.weather-icon-3d--animated[data-condition="clouds"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="02d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="02n"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="03d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="03n"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="04d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="04n"] .weather-icon-3d__img {
+    animation: cloud-drift 6s ease-in-out infinite;
+}
+
+@keyframes cloud-drift {
+
+    0%,
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+
+    25% {
+        transform: translateX(8px) translateY(-4px);
+    }
+
+    50% {
+        transform: translateX(0) translateY(-8px);
+    }
+
+    75% {
+        transform: translateX(-8px) translateY(-4px);
+    }
+}
+
+/* ===== RAIN ===== */
+.weather-icon-3d[data-condition="rain"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="09d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="09n"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="10d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="10n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            #3b82f6 0%,
+            rgba(59, 130, 246, 0.3) 40%,
+            transparent 70%);
+}
+
+.weather-icon-3d--animated[data-condition="rain"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="09d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="09n"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="10d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="10n"] .weather-icon-3d__img {
+    animation: rain-fall 2s ease-in-out infinite;
+}
+
+@keyframes rain-fall {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    25% {
+        transform: translateY(3px) scale(0.98);
+    }
+
+    50% {
+        transform: translateY(0) scale(1);
+    }
+
+    75% {
+        transform: translateY(3px) scale(0.98);
+    }
+}
+
+/* ===== THUNDERSTORM ===== */
+.weather-icon-3d[data-condition="thunderstorm"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="11d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="11n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            #a855f7 0%,
+            rgba(168, 85, 247, 0.4) 40%,
+            transparent 70%);
+}
+
+.weather-icon-3d--animated[data-condition="thunderstorm"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="11d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="11n"] .weather-icon-3d__img {
+    animation: thunder-flash 3s ease-in-out infinite;
+}
+
+.weather-icon-3d--animated[data-condition="thunderstorm"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="11d"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="11n"] .weather-icon-3d__glow {
+    animation: lightning-pulse 3s ease-in-out infinite;
+}
+
+@keyframes thunder-flash {
+
+    0%,
+    90%,
+    100% {
+        filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3)) brightness(1);
+    }
+
+    92%,
+    96% {
+        filter: drop-shadow(0 8px 40px rgba(168, 85, 247, 0.6)) brightness(1.3);
+    }
+
+    94% {
+        filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3)) brightness(1);
+    }
+}
+
+@keyframes lightning-pulse {
+
+    0%,
+    90%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    92%,
+    96% {
+        opacity: 0.9;
+        transform: scale(1.4);
+    }
+
+    94% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+}
+
+/* ===== SNOW ===== */
+.weather-icon-3d[data-condition="snow"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="13d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="13n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            rgba(255, 255, 255, 0.6) 0%,
+            rgba(200, 220, 255, 0.3) 40%,
+            transparent 70%);
+}
+
+.weather-icon-3d--animated[data-condition="snow"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="13d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="13n"] .weather-icon-3d__img {
+    animation: snow-fall 4s ease-in-out infinite;
+}
+
+@keyframes snow-fall {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(4px) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(4px) rotate(-3deg);
+    }
+}
+
+/* ===== MIST / FOG ===== */
+.weather-icon-3d[data-condition="mist"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="50d"] .weather-icon-3d__glow,
+.weather-icon-3d[data-condition="50n"] .weather-icon-3d__glow {
+    background: radial-gradient(circle,
+            rgba(148, 163, 184, 0.4) 0%,
+            rgba(148, 163, 184, 0.2) 50%,
+            transparent 70%);
+    width: 100%;
+    height: 100%;
+}
+
+.weather-icon-3d--animated[data-condition="mist"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="50d"] .weather-icon-3d__img,
+.weather-icon-3d--animated[data-condition="50n"] .weather-icon-3d__img {
+    animation: mist-sway 5s ease-in-out infinite;
+}
+
+.weather-icon-3d--animated[data-condition="mist"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="50d"] .weather-icon-3d__glow,
+.weather-icon-3d--animated[data-condition="50n"] .weather-icon-3d__glow {
+    animation: mist-expand 6s ease-in-out infinite;
+}
+
+@keyframes mist-sway {
+
+    0%,
+    100% {
+        transform: translateX(0) scale(1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateX(5px) scale(1.02);
+        opacity: 1;
+    }
+}
+
+@keyframes mist-expand {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+/* ===== WIND (Drizzle/Squall) ===== */
+.weather-icon-3d--animated[data-condition="wind"] .weather-icon-3d__img {
+    animation: wind-blow 2s ease-in-out infinite;
+}
+
+@keyframes wind-blow {
+
+    0%,
+    100% {
+        transform: translateX(0) skewX(0deg);
+    }
+
+    25% {
+        transform: translateX(5px) skewX(-2deg);
+    }
+
+    75% {
+        transform: translateX(-5px) skewX(2deg);
+    }
+}
+
+/* ========================================
+   Hover Effects (GPU-accelerated)
+   ======================================== */
+@media (hover: hover) {
+    .weather-icon-3d {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .weather-icon-3d:hover {
+        transform: scale(1.08);
+    }
+
+    .weather-icon-3d:hover .weather-icon-3d__img {
+        animation-play-state: paused;
+    }
+
+    .weather-icon-3d:hover .weather-icon-3d__glow {
+        opacity: 0.7;
+        transform: scale(1.3);
+        transition: all 0.3s ease;
+    }
+}
+
+/* ========================================
+   Reduce Motion for Accessibility
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    .weather-icon-3d--animated .weather-icon-3d__img,
+    .weather-icon-3d--animated .weather-icon-3d__glow {
+        animation: none;
+    }
+}
+
+/* ========================================
+   Light Mode Adjustments
+   ======================================== */
+[data-theme="light"] .weather-icon-3d__glow {
+    opacity: 0.3;
+}
+
+[data-theme="light"] .weather-icon-3d__img {
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
+}

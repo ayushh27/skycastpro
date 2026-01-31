@@ -1,0 +1,298 @@
+/* ========================================
+   HourlyForecast Component Styles
+   Premium 3D Glassmorphism Timeline
+   ======================================== */
+
+.hourly-forecast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Scrollable Container */
+.hourly-forecast__scroll {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: var(--space-2) var(--space-1);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hourly-forecast__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Navigation Buttons */
+.hourly-forecast__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    cursor: pointer;
+    opacity: 0;
+    transition: all var(--duration-base) var(--ease-out);
+}
+
+.hourly-forecast:hover .hourly-forecast__nav {
+    opacity: 1;
+}
+
+.hourly-forecast__nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.hourly-forecast__nav--left {
+    left: -12px;
+}
+
+.hourly-forecast__nav--right {
+    right: -12px;
+}
+
+.hourly-forecast__nav svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Hide nav on touch devices */
+@media (hover: none) {
+    .hourly-forecast__nav {
+        display: none;
+    }
+}
+
+/* Individual Hourly Card */
+.hourly-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 75px;
+    padding: var(--space-4) var(--space-3);
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        0 0 1px rgba(255, 255, 255, 0.1);
+    scroll-snap-align: start;
+    animation: fadeInUp var(--duration-slow) var(--ease-out) forwards;
+    animation-fill-mode: both;
+    transition: all var(--duration-base) var(--ease-out);
+}
+
+/* Light mode card adjustments */
+[data-theme="light"] .hourly-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.9) 100%);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.hourly-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.25),
+        0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Now Card Highlight */
+.hourly-card--now {
+    border-color: var(--accent-primary);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.15),
+        0 0 20px rgba(78, 205, 196, 0.2);
+}
+
+.hourly-card--now .hourly-card__time {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+/* Time Label */
+.hourly-card__time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Weather Icon */
+.hourly-card__icon-wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+}
+
+.hourly-card__icon-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    background: radial-gradient(circle, var(--accent-primary), transparent 70%);
+    opacity: 0.1;
+    filter: blur(8px);
+}
+
+.hourly-card__icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+    transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.hourly-card:hover .hourly-card__icon {
+    transform: scale(1.15);
+}
+
+/* Temperature */
+.hourly-card__temp {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+/* Precipitation Probability */
+.hourly-card__pop {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #00b4d8;
+}
+
+.hourly-card__pop-icon {
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+}
+
+/* Skeleton Loading */
+.hourly-card--skeleton {
+    animation: pulse 1.5s infinite;
+}
+
+.hourly-card__skeleton-time {
+    width: 30px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+}
+
+.hourly-card__skeleton-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.hourly-card__skeleton-temp {
+    width: 35px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+}
+
+.hourly-card__skeleton-pop {
+    width: 25px;
+    height: 10px;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Error & Empty States */
+.hourly-forecast--error,
+.hourly-forecast--empty {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-6);
+    background: var(--gradient-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+}
+
+[data-theme="light"] .hourly-forecast--error,
+[data-theme="light"] .hourly-forecast--empty {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.hourly-forecast__error-text,
+.hourly-forecast__empty-text {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.hourly-forecast__error-text {
+    color: var(--error);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+    .hourly-card {
+        min-width: 68px;
+        padding: var(--space-3) var(--space-2);
+    }
+
+    .hourly-card__icon-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hourly-card__temp {
+        font-size: var(--text-base);
+    }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) {
+    .hourly-card {
+        min-width: 80px;
+        padding: var(--space-4);
+    }
+}
+
+/* Light mode nav button adjustments */
+[data-theme="light"] .hourly-forecast__nav {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: var(--text-secondary);
+}
+
+[data-theme="light"] .hourly-forecast__nav:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-primary);
+}

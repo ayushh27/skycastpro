@@ -1,0 +1,227 @@
+.main-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Dynamic viewport height for mobile */
+    background: var(--bg-primary);
+}
+
+.main-layout__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--header-height);
+    padding: var(--space-4) 0;
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+@media (min-width: 480px) {
+    .main-layout__content {
+        padding: var(--space-6) 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .main-layout__content {
+        padding: var(--space-8) 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-layout__content {
+        padding: var(--space-10) 0;
+    }
+}
+
+/* Content wrapper with max-width */
+.main-layout__wrapper {
+    width: 100%;
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* Main content area using CSS Grid for flexible layouts */
+.main-layout__grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 480px) {
+    .main-layout__grid {
+        gap: var(--space-6);
+    }
+}
+
+/* Tablet: 2 column layout */
+@media (min-width: 640px) {
+    .main-layout__grid {
+        gap: var(--space-6);
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: More spacing and larger grids */
+@media (min-width: 1024px) {
+    .main-layout__grid {
+        gap: var(--space-8);
+        grid-template-columns: repeat(12, 1fr);
+    }
+}
+
+/* Grid item utilities */
+.grid-span-full {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+    .grid-span-half {
+        grid-column: span 1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-span-4 {
+        grid-column: span 4;
+    }
+
+    .grid-span-6 {
+        grid-column: span 6;
+    }
+
+    .grid-span-8 {
+        grid-column: span 8;
+    }
+
+    .grid-span-12 {
+        grid-column: span 12;
+    }
+}
+
+/* Footer styles */
+.main-layout__footer {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border-secondary);
+    background: rgba(15, 23, 42, 0.5);
+}
+
+@media (min-width: 480px) {
+    .main-layout__footer {
+        padding: var(--space-6) 0;
+    }
+}
+
+.footer__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: var(--max-content-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    text-align: center;
+}
+
+@media (min-width: 480px) {
+    .footer__content {
+        gap: var(--space-4);
+    }
+}
+
+.footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+}
+
+.footer__logo {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-400);
+}
+
+@media (min-width: 480px) {
+    .footer__logo {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.footer__text {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+}
+
+@media (min-width: 480px) {
+    .footer__text {
+        font-size: var(--text-sm);
+    }
+}
+
+.footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+@media (min-width: 480px) {
+    .footer__links {
+        gap: var(--space-6);
+    }
+}
+
+.footer__link {
+    color: var(--text-tertiary);
+    font-size: var(--text-xs);
+    transition: color var(--transition-fast);
+}
+
+@media (min-width: 480px) {
+    .footer__link {
+        font-size: var(--text-sm);
+    }
+}
+
+@media (hover: hover) {
+    .footer__link:hover {
+        color: var(--primary-400);
+    }
+}
+
+.footer__link:active {
+    color: var(--primary-500);
+}
+
+@media (min-width: 640px) {
+    .footer__content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* Page transition animations */
+.page-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.page-exit {
+    opacity: 1;
+}
+
+.page-exit-active {
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
